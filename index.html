@@ -304,6 +304,93 @@ footer strong { color: white; }
 
 }
 
+.vehicle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.vehicle-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.vehicle-filters select {
+  background: #171717;
+  color: white;
+  border: 1px solid #b51f2b;
+  padding: 12px;
+  border-radius: 6px;
+  min-width: 160px;
+}
+
+.vehicle-card {
+  background: #151515;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 20px;
+  transition: 0.3s ease;
+}
+
+.vehicle-card:hover {
+  border-color: #d71920;
+  transform: translateY(-4px);
+}
+
+.vehicle-photo {
+  height: 170px;
+  background: #242424;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  border-radius: 8px;
+  margin-bottom: 18px;
+}
+
+.vehicle-card span {
+  color: #e32636;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.vehicle-card h3 {
+  color: white;
+  margin: 12px 0;
+}
+
+.vehicle-card p,
+.vehicle-card small {
+  color: #bbb;
+  line-height: 1.7;
+}
+
+.vehicle-card button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px;
+  background: #c71928;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.vehicle-card button:hover {
+  background: #ed2636;
+}
+
+@media (max-width: 600px) {
+  .vehicle-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 </style>
 
 </head>
@@ -522,6 +609,195 @@ document.getElementById("rentalForm").addEventListener("submit", function(e) {
 
   window.open(url, "_blank");
 });
+</script>
+
+
+<section class="dark-section" id="vehicles">
+
+  <div class="container">
+
+    <h2>OUR VEHICLE CATALOGUE</h2>
+
+    <p>Explore vehicles from Yar Brothers and our approved partners.</p>
+
+    <div class="vehicle-filters">
+
+      <select id="vehicleType">
+
+        <option value="all">All Vehicle Types</option>
+
+        <option value="SUV">SUV / 4x4</option>
+
+        <option value="Sedan">Sedan</option>
+
+        <option value="Hatchback">Hatchback</option>
+
+        <option value="Van">Van</option>
+
+      </select>
+
+      <select id="vehicleTransmission">
+
+        <option value="all">All Transmissions</option>
+
+        <option value="Automatic">Automatic</option>
+
+        <option value="Manual">Manual</option>
+
+      </select>
+
+      <select id="vehicleRental">
+
+        <option value="all">All Rental Types</option>
+
+        <option value="With Driver">With Driver</option>
+
+        <option value="Self-Drive">Self-Drive</option>
+
+      </select>
+
+    </div>
+
+    <div id="vehicleList" class="vehicle-grid">
+
+      <article class="vehicle-card" data-type="SUV"
+
+        data-transmission="Automatic" data-rental="With Driver">
+
+        <div class="vehicle-photo">VEHICLE PHOTO</div>
+
+        <span>YAR BROTHERS FLEET</span>
+
+        <h3>Toyota Fortuner</h3>
+
+        <p>Automatic | 7 Seats</p>
+
+        <p>With Driver</p>
+
+        <small>Vehicle ID: YBA-R001</small>
+
+        <button onclick="requestVehicle('Toyota Fortuner','YBA-R001')">
+
+          Request This Vehicle
+
+        </button>
+
+      </article>
+
+      <article class="vehicle-card" data-type="Sedan"
+
+        data-transmission="Automatic" data-rental="With Driver">
+
+        <div class="vehicle-photo">VEHICLE PHOTO</div>
+
+        <span>YAR BROTHERS FLEET</span>
+
+        <h3>Toyota Corolla</h3>
+
+        <p>Automatic | 5 Seats</p>
+
+        <p>With Driver</p>
+
+        <small>Vehicle ID: YBA-R002</small>
+
+        <button onclick="requestVehicle('Toyota Corolla','YBA-R002')">
+
+          Request This Vehicle
+
+        </button>
+
+      </article>
+
+      <article class="vehicle-card" data-type="Hatchback"
+
+        data-transmission="Manual" data-rental="With Driver">
+
+        <div class="vehicle-photo">VEHICLE PHOTO</div>
+
+        <span>APPROVED PARTNER FLEET</span>
+
+        <h3>Suzuki Alto</h3>
+
+        <p>Manual | 4 Seats</p>
+
+        <p>With Driver</p>
+
+        <small>Vehicle ID: YBA-R003</small>
+
+        <button onclick="requestVehicle('Suzuki Alto','YBA-R003')">
+
+          Request This Vehicle
+
+        </button>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+
+function requestVehicle(name, id) {
+
+  const message =
+
+    "YAR BROTHERS AUTOMOTIVE - VEHICLE REQUEST\n" +
+
+    "Vehicle: " + name + "\n" +
+
+    "Vehicle ID: " + id + "\n" +
+
+    "Please contact me with availability and quotation.";
+
+  window.open(
+
+    "https://wa.me/923254091359?text=" +
+
+    encodeURIComponent(message),
+
+    "_blank"
+
+  );
+
+}
+
+function filterVehicles() {
+
+  const type = document.getElementById("vehicleType").value;
+
+  const transmission = document.getElementById("vehicleTransmission").value;
+
+  const rental = document.getElementById("vehicleRental").value;
+
+  document.querySelectorAll(".vehicle-card").forEach(card => {
+
+    const matches =
+
+      (type === "all" || card.dataset.type === type) &&
+
+      (transmission === "all" ||
+
+        card.dataset.transmission === transmission) &&
+
+      (rental === "all" || card.dataset.rental === rental);
+
+    card.style.display = matches ? "" : "none";
+
+  });
+
+}
+
+["vehicleType", "vehicleTransmission", "vehicleRental"]
+
+  .forEach(id => {
+
+    document.getElementById(id).addEventListener("change", filterVehicles);
+
+  });
+
 </script>
 <section class="dark-section" id="trading">
 
