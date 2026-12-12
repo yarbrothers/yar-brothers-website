@@ -1,199 +1,677 @@
 
+
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yar Brothers Automotive | Pakistan</title>
-<meta name="description" content="Yar Brothers Automotive - Car rental, travel, transportation, vehicle trading and complete car services in Pakistan.">
+
+<title>Yar Brothers Automotive | Everything Automotive</title>
+
+<meta name="description" content="Yar Brothers Automotive — car rental, transportation, vehicle trading and complete automotive services.">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#0b0b0b;color:#fff;line-height:1.6}
-header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929}
-.logo{font-size:22px;font-weight:bold;letter-spacing:1px}
-.logo span{color:#e32636}
-nav a{color:#fff;text-decoration:none;margin-left:17px;font-size:13px}
-.hero{padding:85px 7%;background:linear-gradient(90deg,#090909,#191919);text-align:left}
-.hero small{color:#e32636;letter-spacing:3px;font-weight:bold}
-.hero h1{font-size:clamp(35px,7vw,65px);line-height:1.1;margin:20px 0}
-.hero p{color:#bbb;max-width:600px;margin-bottom:28px}
-.btn{display:inline-block;background:#d92332;color:white;padding:13px 22px;text-decoration:none;border-radius:4px;font-weight:bold}
-section{padding:65px 7%}
-.section-title{text-align:center;margin-bottom:35px}
-.section-title h2{font-size:30px}
-.section-title p{color:#aaa;margin-top:8px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:#171717;border:1px solid #303030;padding:25px;border-radius:9px}
-.card h3{color:#fff;margin-bottom:12px}
-.card p{color:#aaa;font-size:14px;margin-bottom:18px}
-.card a{color:#f04452;text-decoration:none;font-weight:bold}
-.number{color:#e32636;font-size:13px;font-weight:bold}
-.service-list{color:#bbb;padding-left:18px;font-size:14px}
-.service-list li{margin:5px 0}
-.dark{background:#121212}
-.booking{background:#171717;padding:30px;border-radius:10px;max-width:650px;margin:auto}
-input,select,textarea{width:100%;padding:14px;margin:8px 0;background:#0d0d0d;color:white;border:1px solid #444;border-radius:5px;font-size:15px}
-button{border:0;cursor:pointer;width:100%;margin-top:10px}
-footer{text-align:center;padding:30px;color:#999;border-top:1px solid #333;font-size:13px}
-footer strong{color:white}
-@media(max-width:600px){
-header{align-items:flex-start;flex-direction:column;gap:12px}
-nav a{margin:0 12px 0 0}
-.hero{padding:65px 7%}
-section{padding:50px 7%}
+
+:root {
+
+  --red: #e32636;
+
+  --black: #090909;
+
+  --panel: #151515;
+
+  --white: #ffffff;
+
+  --muted: #b8b8b8;
+
 }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+
+  background: var(--black);
+
+  color: var(--white);
+
+  font-family: Arial, sans-serif;
+
+  line-height: 1.6;
+
+}
+
+a { color: inherit; text-decoration: none; }
+
+header {
+
+  background: #080808;
+
+  border-bottom: 1px solid #292929;
+
+  padding: 18px 7%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  flex-wrap: wrap;
+
+}
+
+.logo { font-size: 21px; font-weight: 900; letter-spacing: 1px; }
+
+.logo span { color: var(--red); }
+
+nav { display: flex; gap: 20px; flex-wrap: wrap; }
+
+nav a { color: #ddd; font-size: 13px; }
+
+nav a:hover { color: var(--red); }
+
+.hero {
+
+  min-height: 510px;
+
+  padding: 90px 8%;
+
+  display: flex;
+
+  align-items: center;
+
+  background:
+
+    linear-gradient(90deg, #090909 10%, rgba(9,9,9,.88) 52%, rgba(9,9,9,.35)),
+
+    radial-gradient(ellipse at 80% 50%, #542027 0%, #191010 38%, #090909 75%);
+
+}
+
+.hero-content { max-width: 700px; }
+
+.eyebrow {
+
+  color: var(--red);
+
+  font-size: 13px;
+
+  font-weight: bold;
+
+  letter-spacing: 3px;
+
+  text-transform: uppercase;
+
+}
+
+h1 {
+
+  font-size: clamp(38px, 7vw, 68px);
+
+  line-height: 1.08;
+
+  margin: 20px 0;
+
+  letter-spacing: -2px;
+
+}
+
+h1 span { color: var(--red); }
+
+.hero p { color: #ccc; max-width: 560px; margin-bottom: 30px; }
+
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.btn {
+
+  display: inline-block;
+
+  padding: 13px 23px;
+
+  border-radius: 4px;
+
+  font-weight: bold;
+
+  font-size: 13px;
+
+  background: var(--red);
+
+  color: white;
+
+}
+
+.btn.secondary { background: transparent; border: 1px solid #777; }
+
+.btn:hover { opacity: .85; }
+
+section { padding: 75px 7%; }
+
+.section-heading { margin-bottom: 35px; }
+
+.section-heading h2 { font-size: 32px; margin-bottom: 8px; }
+
+.section-heading p { color: var(--muted); }
+
+.red-line { width: 55px; height: 3px; background: var(--red); margin: 15px 0; }
+
+.grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+
+  gap: 18px;
+
+}
+
+.card {
+
+  background: var(--panel);
+
+  border: 1px solid #292929;
+
+  padding: 27px;
+
+  border-radius: 7px;
+
+  transition: .2s;
+
+}
+
+.card:hover { border-color: var(--red); transform: translateY(-3px); }
+
+.card .symbol { font-size: 30px; margin-bottom: 16px; }
+
+.card h3 { margin-bottom: 10px; font-size: 19px; }
+
+.card p { color: var(--muted); font-size: 14px; }
+
+.card a { color: var(--red); display: inline-block; margin-top: 17px; font-size: 13px; font-weight: bold; }
+
+.dark-section { background: #111; }
+
+.split {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+
+  gap: 35px;
+
+  align-items: center;
+
+}
+
+.feature-panel {
+
+  background: linear-gradient(145deg, #321216, #151515 65%);
+
+  border: 1px solid #482127;
+
+  padding: 35px;
+
+  border-radius: 8px;
+
+}
+
+.feature-panel h3 { font-size: 25px; margin-bottom: 12px; }
+
+.feature-panel p { color: #ccc; }
+
+ul.features { list-style: none; margin-top: 20px; }
+
+ul.features li { margin: 12px 0; color: #ddd; }
+
+ul.features li::before { content: "✓"; color: var(--red); font-weight: bold; margin-right: 10px; }
+
+.notice { color: #aaa; font-size: 12px; margin-top: 15px; }
+
+form {
+
+  background: var(--panel);
+
+  border: 1px solid #292929;
+
+  border-radius: 8px;
+
+  padding: 25px;
+
+}
+
+input, select, textarea {
+
+  width: 100%;
+
+  padding: 14px;
+
+  margin: 8px 0 15px;
+
+  background: #090909;
+
+  border: 1px solid #383838;
+
+  border-radius: 4px;
+
+  color: white;
+
+  font: inherit;
+
+}
+
+textarea { min-height: 100px; resize: vertical; }
+
+label { font-size: 13px; color: #ddd; }
+
+button { border: 0; cursor: pointer; font: inherit; }
+
+footer {
+
+  background: #050505;
+
+  border-top: 1px solid #292929;
+
+  padding: 35px 7%;
+
+  color: #999;
+
+  font-size: 13px;
+
+}
+
+footer strong { color: white; }
+
+.footer-bottom { margin-top: 20px; border-top: 1px solid #222; padding-top: 18px; }
+
+@media(max-width:600px) {
+
+  header { padding: 16px 5%; }
+
+  nav { gap: 13px; }
+
+  nav a { font-size: 12px; }
+
+  .hero { padding: 75px 6%; min-height: 450px; }
+
+  section { padding: 55px 6%; }
+
+}
+
 </style>
+
 </head>
 
 <body>
 
 <header>
-<div class="logo">YAR BROTHERS <span>AUTOMOTIVE</span></div>
-<nav>
-<a href="#home">Home</a>
-<a href="#rental">Rental</a>
-<a href="#trading">Trading</a>
-<a href="#services">Car Services</a>
-<a href="#contact">Contact</a>
-</nav>
+
+  <a class="logo" href="#">YAR BROTHERS <span>AUTOMOTIVE</span></a>
+
+  <nav>
+
+    <a href="#home">Home</a>
+
+    <a href="#rental">Rental</a>
+
+    <a href="#trading">Trading</a>
+
+    <a href="#services">Car Services</a>
+
+    <a href="#contact">Contact</a>
+
+  </nav>
+
 </header>
 
-<div class="hero" id="home">
-<small>YOUR COMPLETE AUTOMOTIVE PLATFORM</small>
-<h1>EVERYTHING<br>AUTOMOTIVE.<br><span style="color:#e32636">ONE PLACE.</span></h1>
-<p>From car rentals and transportation to vehicle trading, maintenance and modifications. Discover complete automotive solutions with Yar Brothers.</p>
-<a class="btn" href="#divisions">EXPLORE OUR SERVICES</a>
-</div>
+<main>
 
-<section id="divisions">
-<div class="section-title">
-<h2>OUR BUSINESS DIVISIONS</h2>
-<p>Three divisions. One trusted platform.</p>
-</div>
-<div class="cards">
-<div class="card" id="rental">
-<div class="number">01 / MOBILITY</div>
-<h3>Rental, Travel & Transportation</h3>
-<p>Find vehicles for personal travel, business journeys and tours.</p>
-<ul class="service-list">
-<li>Car rental with driver</li>
-<li>Self-drive car rental</li>
-<li>City-to-city transportation</li>
-<li>Northern Pakistan tours</li>
-<li>Travel and transport bookings</li>
-</ul>
-<a href="#contact">REQUEST A BOOKING →</a>
-</div>
+<section class="hero" id="home">
 
-<div class="card" id="trading">
-<div class="number">02 / AUTOMOTIVE TRADING</div>
-<h3>Sale & Purchase Assistance</h3>
-<p>Professional assistance for buying, selling and sourcing vehicles.</p>
-<ul class="service-list">
-<li>Assistance to buy a car</li>
-<li>Assistance to sell a car</li>
-<li>Vehicle brokerage</li>
-<li>Vehicle sourcing</li>
-<li>Inspection and valuation assistance</li>
-</ul>
-<a href="#contact">CONTACT US →</a>
-</div>
+  <div class="hero-content">
 
-<div class="card" id="services">
-<div class="number">03 / VEHICLE CARE</div>
-<h3>Car Services</h3>
-<p>Complete vehicle care and automotive service coordination.</p>
-<ul class="service-list">
-<li>Mechanical repairs</li>
-<li>Maintenance and servicing</li>
-<li>Car detailing and polishing</li>
-<li>Car modification</li>
-<li>Vehicle inspection</li>
-<li>Spare parts and accessories</li>
-<li>Denting and painting</li>
-<li>Auto electrical and AC services</li>
-<li>Tyre and battery services</li>
-<li>Towing and roadside assistance</li>
-<li>Registration and transfer assistance</li>
-<li>Vehicle pickup and delivery</li>
-</ul>
-<a href="#contact">REQUEST A SERVICE →</a>
-</div>
-</div>
+    <div class="eyebrow">Your Automotive Partner</div>
+
+    <h1>EVERYTHING AUTOMOTIVE.<br><span>ONE PLACE.</span></h1>
+
+    <p>From car rentals and travel to vehicle buying, selling and professional automotive services — discover it all with Yar Brothers Automotive.</p>
+
+    <div class="actions">
+
+      <a class="btn" href="#rental">Explore Our Services</a>
+
+      <a class="btn secondary" href="#contact">Contact Us</a>
+
+    </div>
+
+  </div>
+
 </section>
 
-<section class="dark">
-<div class="section-title">
-<h2>OUR RENTAL OPTIONS</h2>
-<p>Choose the travel arrangement that suits you.</p>
-</div>
-<div class="cards">
-<div class="card">
-<h3>With Driver</h3>
-<p>Book a vehicle with a driver for your journey, travel or transportation needs.</p>
-</div>
-<div class="card">
-<h3>Self-Drive</h3>
-<p>Self-drive bookings require proper documentation, verification and approval before confirmation.</p>
-</div>
-</div>
+<section id="rental">
+
+  <div class="section-heading">
+
+    <div class="eyebrow">Division 01</div>
+
+    <h2>Rental, Travel & Transportation</h2>
+
+    <div class="red-line"></div>
+
+    <p>Choose your journey. We coordinate your booking through Yar Brothers.</p>
+
+  </div>
+
+  <div class="grid">
+
+    <article class="card">
+
+      <div class="symbol">🚘</div>
+
+      <h3>Car Rental With Driver</h3>
+
+      <p>Convenient vehicles with drivers for personal, family and business travel.</p>
+
+      <a href="#contact">Request a Booking →</a>
+
+    </article>
+
+    <article class="card">
+
+      <div class="symbol">🔑</div>
+
+      <h3>Self-Drive Rental</h3>
+
+      <p>Request a self-drive vehicle, subject to eligibility checks, documentation and approval.</p>
+
+      <a href="#contact">Request a Booking →</a>
+
+    </article>
+
+    <article class="card">
+
+      <div class="symbol">🛣️</div>
+
+      <h3>City-to-City Transport</h3>
+
+      <p>Plan comfortable transportation for journeys between cities.</p>
+
+      <a href="#contact">Plan Your Journey →</a>
+
+    </article>
+
+    <article class="card">
+
+      <div class="symbol">🏔️</div>
+
+      <h3>Tours & Travel</h3>
+
+      <p>Explore Northern Pakistan and other destinations with planned transportation.</p>
+
+      <a href="#contact">Plan a Tour →</a>
+
+    </article>
+
+  </div>
+
+</section>
+
+<section class="dark-section" id="trading">
+
+  <div class="section-heading">
+
+    <div class="eyebrow">Division 02</div>
+
+    <h2>Vehicle Sale & Purchase Assistance</h2>
+
+    <div class="red-line"></div>
+
+    <p>Support and coordination for your next vehicle transaction.</p>
+
+  </div>
+
+  <div class="split">
+
+    <div>
+
+      <h3 style="font-size:25px;margin-bottom:15px;">Find your next vehicle with confidence.</h3>
+
+      <p style="color:#bbb;">Yar Brothers assists customers with buying, selling and sourcing vehicles through a centrally managed process.</p>
+
+      <ul class="features">
+
+        <li>Vehicle buying and selling assistance</li>
+
+        <li>Auto brokerage</li>
+
+        <li>Vehicle sourcing</li>
+
+        <li>Inspection and valuation assistance</li>
+
+        <li>Approved vehicle listings</li>
+
+      </ul>
+
+      <p class="notice">Vehicles submitted by customers or partners are published only after Yar Brothers review and approval.</p>
+
+    </div>
+
+    <div class="feature-panel">
+
+      <h3>Buy or Sell a Car</h3>
+
+      <p>Tell us what you are looking for, or submit your vehicle details for review.</p>
+
+      <div style="margin-top:22px;">
+
+        <a class="btn" href="#contact">Send an Enquiry</a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="services">
+
+  <div class="section-heading">
+
+    <div class="eyebrow">Division 03</div>
+
+    <h2>Complete Car Services</h2>
+
+    <div class="red-line"></div>
+
+    <p>Automotive care, maintenance and support in one place.</p>
+
+  </div>
+
+  <div class="grid">
+
+    <article class="card"><div class="symbol">🔧</div><h3>Mechanical Repairs</h3><p>General mechanical repair and troubleshooting coordination.</p></article>
+
+    <article class="card"><div class="symbol">⚙️</div><h3>Maintenance & Servicing</h3><p>Routine vehicle maintenance and servicing.</p></article>
+
+    <article class="card"><div class="symbol">✨</div><h3>Car Detailing</h3><p>Interior and exterior cleaning, polishing and detailing.</p></article>
+
+    <article class="card"><div class="symbol">🏁</div><h3>Car Modification</h3><p>Vehicle styling and modification service coordination.</p></article>
+
+    <article class="card"><div class="symbol">🔍</div><h3>Vehicle Inspection</h3><p>Vehicle condition inspection assistance.</p></article>
+
+    <article class="card"><div class="symbol">🧰</div><h3>Parts & Accessories</h3><p>Spare parts and automotive accessories sourcing.</p></article>
+
+    <article class="card"><div class="symbol">🎨</div><h3>Denting & Painting</h3><p>Bodywork, paint and restoration service coordination.</p></article>
+
+    <article class="card"><div class="symbol">🔋</div><h3>Electrical & AC</h3><p>Auto electrical and air-conditioning services.</p></article>
+
+    <article class="card"><div class="symbol">🛞</div><h3>Tyres & Batteries</h3><p>Tyre and battery service assistance.</p></article>
+
+    <article class="card"><div class="symbol">🚨</div><h3>Roadside Assistance</h3><p>Towing and roadside support coordination.</p></article>
+
+    <article class="card"><div class="symbol">📋</div><h3>Registration & Transfer</h3><p>Vehicle registration and transfer assistance.</p></article>
+
+    <article class="card"><div class="symbol">🚚</div><h3>Pickup & Delivery</h3><p>Vehicle pickup and delivery coordination.</p></article>
+
+  </div>
+
+</section>
+
+<section class="dark-section">
+
+  <div class="split">
+
+    <div>
+
+      <div class="eyebrow">Our Network</div>
+
+      <h2 style="font-size:32px;margin:12px 0;">A Connected Automotive Network</h2>
+
+      <div class="red-line"></div>
+
+      <p style="color:#bbb;">We aim to connect customers with our own fleet and approved rental partners and automotive service providers — with enquiries coordinated through Yar Brothers.</p>
+
+    </div>
+
+    <div class="feature-panel">
+
+      <h3>Partner With Us</h3>
+
+      <p>Own rental vehicles or provide automotive services? Contact us to discuss joining our partner network.</p>
+
+      <div style="margin-top:22px;"><a class="btn" href="#contact">Become a Partner</a></div>
+
+    </div>
+
+  </div>
+
 </section>
 
 <section id="contact">
-<div class="section-title">
-<h2>REQUEST A BOOKING OR SERVICE</h2>
-<p>All enquiries are initially handled by Yar Brothers.</p>
-</div>
 
-<div class="booking">
-<form id="bookingForm">
-<input id="customer" placeholder="Your full name" required>
-<input id="phone" type="tel" placeholder="Your contact number" required>
+  <div class="section-heading">
 
-<select id="category" required>
-<option value="">Select a division</option>
-<option>Rental, Travel & Transportation</option>
-<option>Sale & Purchase Assistance</option>
-<option>Car Services</option>
-</select>
+    <div class="eyebrow">Get In Touch</div>
 
-<textarea id="details" rows="4" placeholder="Tell us what you need (car, location, dates or service)..." required></textarea>
+    <h2>How Can We Help You?</h2>
 
-<button class="btn" type="submit">SEND ENQUIRY TO YAR BROTHERS</button>
-</form>
-</div>
+    <div class="red-line"></div>
+
+    <p>Send your request. Our team will coordinate with you through WhatsApp.</p>
+
+  </div>
+
+  <form id="enquiryForm">
+
+    <label for="customer">Your Name</label>
+
+    <input id="customer" required placeholder="Enter your name">
+
+    <label for="phone">Contact Number</label>
+
+    <input id="phone" required type="tel" placeholder="Your phone number">
+
+    <label for="service">Select a Service</label>
+
+    <select id="service" required>
+
+      <option value="">Choose a service</option>
+
+      <option>Car Rental With Driver</option>
+
+      <option>Self-Drive Car Rental</option>
+
+      <option>City-to-City Transportation</option>
+
+      <option>Tours & Travel</option>
+
+      <option>Buying a Vehicle</option>
+
+      <option>Selling a Vehicle</option>
+
+      <option>Car Services</option>
+
+      <option>Partner Registration</option>
+
+      <option>Other Enquiry</option>
+
+    </select>
+
+    <label for="details">Request Details</label>
+
+    <textarea id="details" placeholder="Tell us what you need..."></textarea>
+
+    <button class="btn" type="submit">Send Enquiry on WhatsApp</button>
+
+    <p class="notice">Submitting an enquiry does not itself confirm a booking. Our team will contact you to discuss availability and details.</p>
+
+  </form>
+
 </section>
 
+</main>
+
 <footer>
-<strong>YAR BROTHERS AUTOMOTIVE</strong>
-<p>Your Complete Automotive Partner.</p>
-<p>Rental • Trading • Transportation • Car Services</p>
-<p>© 2026 Yar Brothers Automotive. All Rights Reserved.</p>
+
+  <strong>YAR BROTHERS AUTOMOTIVE</strong>
+
+  <p>Your Complete Automotive Platform.</p>
+
+  <div class="footer-bottom">
+
+    © 2026 Yar Brothers Automotive. All rights reserved.
+
+  </div>
+
 </footer>
 
 <script>
-document.getElementById("bookingForm").addEventListener("submit",function(e){
-e.preventDefault();
 
-const name=document.getElementById("customer").value;
-const phone=document.getElementById("phone").value;
-const category=document.getElementById("category").value;
-const details=document.getElementById("details").value;
+document.getElementById("enquiryForm").addEventListener("submit", function(event) {
 
-// Replace the number below with your confirmed business WhatsApp number.
-const businessNumber="923XXXXXXXXX";
+  event.preventDefault();
 
-const message=
-"YAR BROTHERS AUTOMOTIVE ENQUIRY\n\n"+
-"Name: "+name+"\n"+
-"Customer Contact: "+phone+"\n"+
-"Division: "+category+"\n"+
-"Details: "+details;
+  const businessNumber = "923254091359";
 
-window.open("https://wa.me/"+businessNumber+"?text="+encodeURIComponent(message),"_blank");
+  const name = document.getElementById("customer").value.trim();
+
+  const phone = document.getElementById("phone").value.trim();
+
+  const service = document.getElementById("service").value;
+
+  const details = document.getElementById("details").value.trim();
+
+  const message =
+
+    "YAR BROTHERS AUTOMOTIVE ENQUIRY\n\n" +
+
+    "Name: " + name + "\n" +
+
+    "Contact: " + phone + "\n" +
+
+    "Service: " + service + "\n" +
+
+    "Details: " + details;
+
+  window.open(
+
+    "https://wa.me/" + businessNumber + "?text=" + encodeURIComponent(message),
+
+    "_blank"
+
+  );
+
 });
+
 </script>
 
 </body>
+
 </html>
