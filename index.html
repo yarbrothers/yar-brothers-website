@@ -422,6 +422,107 @@ footer strong { color: white; }
 
 </section>
 
+
+<section id="rental-enquiry" class="dark-section">
+  <div class="section-heading">
+    <div class="eyebrow">Yar Brothers Reservations</div>
+    <h2>Request Your Ride</h2>
+    <div class="red-line"></div>
+    <p>Tell us about your journey. Our team will check availability and contact you with a personalised quotation.</p>
+  </div>
+
+  <form id="rentalForm">
+    <label>Rental Type</label>
+    <select id="rType" required>
+      <option value="">Select rental type</option>
+      <option>With Driver</option>
+      <option>Self-Drive</option>
+    </select>
+
+    <label>Preferred Vehicle</label>
+    <select id="rVehicle" required>
+      <option value="">Select vehicle</option>
+      <option>Any Available Vehicle</option>
+      <option>Suzuki Alto</option>
+      <option>Toyota Corolla</option>
+      <option>Honda City</option>
+      <option>Honda Civic</option>
+      <option>Toyota Fortuner</option>
+      <option>Other / Not Sure</option>
+    </select>
+
+    <label>Pickup Location</label>
+    <input id="rPickup" required placeholder="Where should we pick you up?">
+
+    <label>Destination</label>
+    <input id="rDestination" required placeholder="Where are you going?">
+
+    <label>Pickup Date</label>
+    <input id="rDate" type="date" required>
+
+    <label>Return Date</label>
+    <input id="rReturn" type="date">
+
+    <label>Pickup Time</label>
+    <input id="rTime" type="time">
+
+    <label>Number of Passengers</label>
+    <select id="rPassengers">
+      <option>1–3</option>
+      <option>4–5</option>
+      <option>6–7</option>
+      <option>More than 7</option>
+    </select>
+
+    <label>Your Full Name</label>
+    <input id="rName" required placeholder="Enter your name">
+
+    <label>Your Contact Number</label>
+    <input id="rPhone" type="tel" required placeholder="Enter your phone number">
+
+    <label>Additional Requirements</label>
+    <textarea id="rDetails" placeholder="Any special requirements or journey details?"></textarea>
+
+    <button class="btn" type="submit">Submit Rental Enquiry</button>
+
+    <p class="notice">
+      No prices are displayed. Our team will contact you with availability and a quotation.
+      Submitting this form does not confirm a booking.
+    </p>
+  </form>
+</section>
+
+<script>
+document.getElementById("rentalForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const fields = [
+    ["Rental Type", "rType"],
+    ["Preferred Vehicle", "rVehicle"],
+    ["Pickup Location", "rPickup"],
+    ["Destination", "rDestination"],
+    ["Pickup Date", "rDate"],
+    ["Return Date", "rReturn"],
+    ["Pickup Time", "rTime"],
+    ["Passengers", "rPassengers"],
+    ["Customer Name", "rName"],
+    ["Contact Number", "rPhone"],
+    ["Additional Requirements", "rDetails"]
+  ];
+
+  let message = "YAR BROTHERS AUTOMOTIVE - RENTAL ENQUIRY\n\n";
+
+  fields.forEach(function(field) {
+    const value = document.getElementById(field[1]).value.trim();
+    message += field[0] + ": " + (value || "Not specified") + "\n";
+  });
+
+  const url = "https://wa.me/923254091359?text=" +
+    encodeURIComponent(message);
+
+  window.open(url, "_blank");
+});
+</script>
 <section class="dark-section" id="trading">
 
   <div class="section-heading">
